@@ -50,6 +50,14 @@ def prompt(question: str, default: str = "", *, enabled: bool = True) -> str:
         return default
 
 
+def print_artwork_hint() -> None:
+    print("  Artwork is optional: icon 512x512 px; banner 1600x900 px; both must be WebP.")
+    print("  Temporary hosting: upload to https://www.pasteboard.co/, open the image,")
+    print('  then choose "Copy image link" and paste the direct .webp URL here.')
+    print("  A proper CDN will be implemented soon.")
+    print("  Press Enter to skip a blank field or keep its current URL.\n")
+
+
 def write_file(path: Path, content: str) -> None:
     """Write a scaffolded file and report it relative to the cwd."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -155,3 +163,4 @@ def report_scaffolded(
     print('    → "Updating this GUIDE and the manifest metadata"')
     print(f"    Or edit interactively:  mpx {family} update-manifest <dir>")
     print()
+    print_artwork_hint()

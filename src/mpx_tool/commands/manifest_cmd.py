@@ -19,7 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-from mpx_tool.commands.scaffold import prompt
+from mpx_tool.commands.scaffold import print_artwork_hint, prompt
 from mpx_tool.manifest import family_label, parse_semver, read_manifest, write_manifest
 from mpx_tool.storefront import normalise_banner_url, normalise_icon_url, normalise_tags
 
@@ -130,6 +130,8 @@ def cmd_update_manifest(args: argparse.Namespace) -> None:
                 continue
             if field not in manifest and field == "domain":
                 continue  # only offer domain when the manifest already declares one
+            if field == "icon_url":
+                print_artwork_hint()
             value = _ask_field(manifest, field, question)
             try:
                 if field == "tags":

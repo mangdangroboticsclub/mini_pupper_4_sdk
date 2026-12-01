@@ -53,6 +53,11 @@ MPX displays these images directly from their hosts and does not copy or cache t
 service must allow public HTTPS access and hotlinking; availability and image content remain the
 publisher's responsibility.
 
+As a **temporary workaround until a proper CDN is implemented**, you can upload WebP artwork to
+[Pasteboard](https://www.pasteboard.co/), open the uploaded image, and choose **Copy image link**.
+Use that direct `.webp` URL, not the Pasteboard page URL. See the
+[storefront artwork guide](STOREFRONT_ICONS.md) for detailed hosting and skip/remove instructions.
+
 ```json
 {
   "tags": ["dance", "gaits"],
